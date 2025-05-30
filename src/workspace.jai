@@ -264,6 +264,8 @@ reload_workspace :: (automatic := false) {
     deinit_cursor_history();
     forget_ignore_table();
 
+    resetNamesTables();
+
     // Reinit things
     init_file_watcher();
     array_reset_keeping_memory(*unique_project_dirs);

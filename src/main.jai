@@ -15,6 +15,9 @@ main :: () {
 
     platform_setup();
 
+    createNamesTables();
+    defer destroyNamesTables();
+
     // Remember important directories
     config_dir = platform_config_dir();
     data_dir   = platform_data_dir();
@@ -953,6 +956,7 @@ focus_allocator: Allocator;
 #load "utils/unicode.jai";
 #load "utils/rw_lock.jai";
 #load "utils/threadsafe_table.jai";
+#load "utils/names_table.jai";
 
 #load "widgets/generic_choice_dialog.jai";
 #load "widgets/generic_confirm_dialog.jai";
